@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spice & Brew Bistro — QR Digital Menu</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Hide horizontal scrollbar on category pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Smooth subtle hover lift on dish cards */
+    .dish-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dish-card:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 min-h-screen antialiased pb-24">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <!-- Restaurant Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-extrabold text-sm sm:text-base text-stone-900 leading-tight truncate">Spice & Brew Bistro</h1>
+          <p class="text-[11px] text-stone-500 truncate">Dine-in Digital Menu • Fresh & Hot</p>
+        </div>
+      </div>
+
+      <!-- Table Badge & QR Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="tableBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span>Table 7</span>
+        </span>
+        <button onclick="openQrModal()" title="View Table QR Code" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 4h2m2 0h2m-6-4h6v6h-2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="relative rounded-3xl overflow-hidden bg-stone-900 text-white shadow-lg">
+      <img
+        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80"
+        onerror="this.src='https://placehold.co/1200x400/1c1917/f59e0b?text=Spice+%26+Brew+Bistro'"
+        alt="Spice & Brew Bistro Ambience"
+        class="w-full h-44 sm:h-56 object-cover opacity-50"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-transparent flex flex-col justify-end p-5 sm:p-7">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 text-[11px] font-bold">⭐ 4.8 on Google</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur text-white text-[11px] font-medium">Open Today: 11 AM – 11 PM</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Welcome to Our Table</h2>
+        <p class="text-xs sm:text-sm text-stone-300 mt-1 max-w-xl">
+          Browse our chef-curated menu with photos, prices, and guest favourites. Tap any dish to view details.
+        </p>
+      </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="space-y-3">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="Search pizza, paneer, cold coffee, momos..."
+            class="w-full pl-10 pr-4 py-2.5 bg-white border border-stone-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 shadow-sm"
+          />
+        </div>
+
+        <!-- Veg / Popular Quick Filters -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="vegToggleBtn" onclick="toggleVegOnly()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 shadow-sm transition">
+            <span class="w-3 h-3 rounded-sm border-2 border-emerald-600 flex items-center justify-center">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+            </span>
+            <span>Veg Only</span>
+          </button>
+          <button id="topToggleBtn" onclick="toggleTopPicks()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 shadow-sm transition">
+            <span>🔥</span>
+            <span>Top Picks</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    </section>
+
+    <!-- Menu Grid -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="menuSectionTitle" class="text-lg font-extrabold text-stone-900">All Dishes</h3>
+        <span id="dishCountLabel" class="text-xs font-medium text-stone-500">0 items</span>
+      </div>
+      <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+      <div id="emptyState" class="hidden py-14 text-center bg-white rounded-3xl border border-stone-200">
+        <p class="text-stone-500 text-sm font-medium">No dishes found matching your filter.</p>
+        <button onclick="resetFilters()" class="mt-3 text-xs font-bold text-amber-700 hover:underline">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- GOOGLE REVIEW SECTION -->
+    <section id="reviewSection" class="pt-4">
+      <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex-1 text-center md:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold mb-3">
+            <!-- Google 'G' mini icon -->
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.71 2.87c2.16-1.99 3.71-4.92 3.71-8.69z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.71-2.87c-.98.66-2.23 1.06-3.57 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            </svg>
+            <span>Google Reviews</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-stone-900">Loved your meal? Leave us a review!</h3>
+          <p class="text-sm text-stone-500 mt-1.5 max-w-lg mx-auto md:mx-0">
+            Your feedback helps our kitchen grow and guides other food lovers. Tap the button below to rate us on Google in 10 seconds.
+          </p>
+
+          <!-- Interactive Star Preview -->
+          <div class="flex items-center justify-center md:justify-start gap-1 mt-4" aria-label="Rate 5 stars">
+            <span class="text-amber-400 text-2xl">★</span>
+            <span class="text-amber-400 text-2xl">★</span>
+            <span class="text-amber-400 text-2xl">★</span>
+            <span class="text-amber-400 text-2xl">★</span>
+            <span class="text-amber-400 text-2xl">★</span>
+            <span class="ml-2 text-xs font-semibold text-stone-600">4.8 / 5 from 640+ diners</span>
+          </div>
+        </div>
+
+        <!-- Redirect Button -->
+        <div class="flex flex-col items-center gap-2 shrink-0 w-full md:w-auto">
+          <!-- Replace the href with your restaurant's actual Google Review link (g.page/r/.../review) -->
+          <a
+            id="googleReviewLink"
+            href="https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm shadow-lg transition hover:scale-[1.02] active:scale-95"
+          >
+            <span>Write a Google Review</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          <span class="text-[11px] text-stone-400">Opens Google Reviews directly</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dish Detail Modal -->
+  <div id="dishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-stone-200">
+      <div class="relative">
+        <img id="modalDishImg" src="" alt="" class="w-full h-56 object-cover" />
+        <button onclick="closeDishModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-stone-800 flex items-center justify-center shadow hover:bg-white transition">
+          ✕
+        </button>
+        <div id="modalDishBadges" class="absolute bottom-3 left-3 flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="p-5 sm:p-6 space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <h4 id="modalDishName" class="text-xl font-extrabold text-stone-900"></h4>
+          <span id="modalDishPrice" class="text-lg font-extrabold text-amber-600 shrink-0"></span>
+        </div>
+        <p id="modalDishDesc" class="text-sm text-stone-600 leading-relaxed"></p>
+        <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+          <span id="modalDishCategory" class="font-semibold"></span>
+          <span id="modalDishPrep">Freshly prepared • ~15 mins</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table QR Code Modal (For Restaurant Owner Printing/Demo) -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between mb-3">
+        <h4 class="font-extrabold text-stone-900">Table QR Code</h4>
+        <button onclick="closeQrModal()" class="text-stone-400 hover:text-stone-700 p-1">✕</button>
+      </div>
+      <p class="text-xs text-stone-500 mb-4">Scan this QR code with your phone camera to open this menu for <strong id="qrTableText">Table 7</strong>.</p>
+      <div class="inline-block p-4 bg-stone-50 rounded-2xl border border-stone-200">
+        <img id="qrImage" src="" alt="Table QR Code" class="w-48 h-48 mx-auto rounded-lg" />
+      </div>
+      <p class="text-[11px] text-stone-400 mt-4">Tip: Change <code class="bg-stone-100 px-1 rounded">?table=1</code> in the URL for each table.</p>
+    </div>
+  </div>
+
+  <script>
+    // Replace with your real Google Review link:
+    const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=YOUR_PLACE_ID';
+
+    // Menu Items Dataset
+    const MENU_ITEMS = [
+      {
+        id: 1,
+        name: 'Paneer Tikka Platter',
+        category: 'Starters',
+        price: 289,
+        veg: true,
+        badges: ['Bestseller'],
+        desc: 'Char-grilled cottage cheese cubes marinated in smoked hung curd, Kashmiri chilli, and aromatic spices. Served with mint chutney.',
+        image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 2,
+        name: 'Margherita Wood-Fired Pizza',
+        category: 'Pizza',
+        price: 299,
+        veg: true,
+        badges: ['Most Popular', 'Bestseller'],
+        desc: 'Hand-stretched thin crust topped with San Marzano tomato sauce, fresh buffalo mozzarella, basil leaves, and extra virgin olive oil.',
+        image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 3,
+        name: 'Classic Cold Coffee',
+        category: 'Beverages',
+        price: 149,
+        veg: true,
+        badges: ['Most Popular'],
+        desc: 'Double-shot roasted espresso blended thick with chilled milk, vanilla gelato, and a drizzle of dark chocolate.',
+        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 4,
+        name: 'Butter Chicken Bowl',
+        category: 'Main Course',
+        price: 349,
+        veg: false,
+        badges: ['Bestseller'],
+        desc: 'Tender tandoori chicken simmered in a velvety tomato-butter gravy finished with kasuri methi. Served with fragrant jeera rice.',
+        image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 5,
+        name: 'Crispy Chilli Garlic Momos',
+        category: 'Starters',
+        price: 199,
+        veg: true,
+        badges: ['Most Popular'],
+        desc: 'Steamed dumplings tossed golden in a fiery roasted garlic and bell pepper glaze.',
+        image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 6,
+        name: 'Farmhouse Loaded Pizza',
+        category: 'Pizza',
+        price: 349,
+        veg: true,
+        badges: [],
+        desc: 'Crisp bell peppers, caramelised onions, sweet corn, black olives, and double mozzarella on a herb-infused crust.',
+        image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 7,
+        name: 'Creamy Alfredo Pasta',
+        category: 'Main Course',
+        price: 279,
+        veg: true,
+        badges: ['Bestseller'],
+        desc: 'Al dente penne folded into a rich parmesan garlic cream sauce with sautéed mushrooms, olives, and garlic bread.',
+        image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 8,
+        name: 'Chocolate Brownie Sundae',
+        category: 'Desserts',
+        price: 219,
+        veg: true,
+        badges: ['Most Popular'],
+        desc: 'Warm fudgy walnut brownie topped with vanilla bean ice cream, hot Belgian chocolate sauce, and roasted nuts.',
+        image: 'https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 9,
+        name: 'Fresh Mint Mojito',
+        category: 'Beverages',
+        price: 129,
+        veg: true,
+        badges: [],
+        desc: 'Muddled garden mint, tangy lime wedges, crushed ice, and sparkling soda for an instant refresher.',
+        image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    // State
+    let selectedCategory = 'All';
+    let searchQuery = '';
+    let vegOnly = false;
+    let topPicksOnly = false;
+
+    // Detect table number from URL (?table=4)
+    const params = new URLSearchParams(window.location.search);
+    const tableNumber = params.get('table') || '7';
+    document.getElementById('tableBadge').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Table ${tableNumber}</span>`;
+    document.getElementById('qrTableText').textContent = `Table ${tableNumber}`;
+    document.getElementById('googleReviewLink').href = GOOGLE_REVIEW_URL;
+
+    function badgeStyle(label) {
+      if (label === 'Bestseller') return 'bg-amber-500 text-stone-950';
+      if (label === 'Most Popular') return 'bg-rose-500 text-white';
+      return 'bg-stone-800 text-white';
+    }
+
+    function renderCategories() {
+      const categories = ['All', ...new Set(MENU_ITEMS.map(item => item.category))];
+      document.getElementById('categoryPills').innerHTML = categories.map(cat => {
+        const active = selectedCategory === cat;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+              active
+                ? 'bg-stone-900 text-white shadow-sm'
+                : 'bg-white text-stone-600 border border-stone-200 hover:bg-stone-100'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMenu() {
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
+        const matchesSearch = (item.name + ' ' + item.desc + ' ' + item.category).toLowerCase().includes(searchQuery);
+        const matchesVeg = !vegOnly || item.veg;
+        const matchesTop = !topPicksOnly || item.badges.length > 0;
+        return matchesCat && matchesSearch && matchesVeg && matchesTop;
+      });
+
+      document.getElementById('menuSectionTitle').textContent = selectedCategory === 'All' ? 'All Dishes' : selectedCategory;
+      document.getElementById('dishCountLabel').textContent = `${filtered.length} item${filtered.length === 1 ? '' : 's'}`;
+      document.getElementById('emptyState').classList.toggle('hidden', filtered.length > 0);
+
+      document.getElementById('menuGrid').innerHTML = filtered.map(item => `
+        <article
+          onclick="openDishModal(${item.id})"
+          class="dish-card cursor-pointer bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-md flex flex-col"
+        >
+          <!-- Dish Image -->
+          <div class="relative h-48 overflow-hidden bg-stone-100">
+            <img
+              src="${item.image}"
+              onerror="this.src='https://placehold.co/600x400/e7e5e4/44403c?text=${encodeURIComponent(item.name)}'"
+              alt="${item.name}"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+            <!-- Badges: Bestseller / Most Popular -->
+            ${item.badges.length ? `
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                ${item.badges.map(b => `
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wide shadow ${badgeStyle(b)}">
+                    ${b === 'Bestseller' ? '★ Bestseller' : '🔥 Most Popular'}
+                  </span>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Dish Content -->
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2 min-w-0">
+                  <!-- Veg / Non-Veg Symbol -->
+                  <span title="${item.veg ? 'Vegetarian' : 'Non-Vegetarian'}" class="mt-1 w-3.5 h-3.5 rounded-sm border-2 ${item.veg ? 'border-emerald-600' : 'border-red-600'} flex items-center justify-center shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full ${item.veg ? 'bg-emerald-600' : 'bg-red-600'}"></span>
+                  </span>
+                  <h4 class="font-bold text-stone-900 text-base leading-snug">${item.name}</h4>
+                </div>
+              </div>
+              <p class="text-xs text-stone-500 mt-1.5 line-clamp-2 leading-relaxed">${item.desc}</p>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-stone-100">
+              <span class="text-lg font-extrabold text-stone-900">₹${item.price}</span>
+              <span class="text-xs font-semibold text-amber-700">${item.category}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      renderMenu();
+    }
+
+    function handleSearch(val) {
+      searchQuery = (val || '').trim().toLowerCase();
+      renderMenu();
+    }
+
+    function toggleVegOnly() {
+      vegOnly = !vegOnly;
+      const btn = document.getElementById('vegToggleBtn');
+      btn.className = vegOnly
+        ? 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-bold border border-emerald-500 bg-emerald-50 text-emerald-800 shadow-sm transition'
+        : 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 shadow-sm transition';
+      renderMenu();
+    }
+
+    function toggleTopPicks() {
+      topPicksOnly = !topPicksOnly;
+      const btn = document.getElementById('topToggleBtn');
+      btn.className = topPicksOnly
+        ? 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-bold border border-amber-500 bg-amber-50 text-amber-800 shadow-sm transition'
+        : 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 shadow-sm transition';
+      renderMenu();
+    }
+
+    function resetFilters() {
+      selectedCategory = 'All';
+      searchQuery = '';
+      vegOnly = false;
+      topPicksOnly = false;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('vegToggleBtn').className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 shadow-sm transition';
+      document.getElementById('topToggleBtn').className = 'inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold border border-stone-200 bg-white text-stone-700 hover:bg-stone-50 shadow-sm transition';
+      renderCategories();
+      renderMenu();
+    }
+
+    function openDishModal(id) {
+      const item = MENU_ITEMS.find(d => d.id === id);
+      if (!item) return;
+      document.getElementById('modalDishImg').src = item.image;
+      document.getElementById('modalDishName').textContent = item.name;
+      document.getElementById('modalDishPrice').textContent = `₹${item.price}`;
+      document.getElementById('modalDishDesc').textContent = item.desc;
+      document.getElementById('modalDishCategory').textContent = item.category;
+      document.getElementById('modalDishBadges').innerHTML = item.badges.map(b =>
+        `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wide shadow ${badgeStyle(b)}">${b}</span>`
+      ).join('');
+      const modal = document.getElementById('dishModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDishModal() {
+      const modal = document.getElementById('dishModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openQrModal() {
+      const targetUrl = encodeURIComponent(window.location.href);
+      document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${targetUrl}`;
+      const modal = document.getElementById('qrModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qrModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modals on backdrop click
+    ['dishModal', 'qrModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          document.getElementById(id).classList.add('hidden');
+          document.getElementById(id).classList.remove('flex');
+        }
+      });
+    });
+
+    // Boot
+    renderCategories();
+    renderMenu();
+  </script>
+</body>
+</html>
