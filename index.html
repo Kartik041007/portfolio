@@ -484,7 +484,9 @@
     }
 
     function openQrModal() {
-      const targetUrl = encodeURIComponent(window.location.href);
+      // Use your live GitHub Pages URL so phones can scan and open it directly
+      const baseUrl = 'https://kartik041007.github.io/portfolio/index.html';
+      const targetUrl = encodeURIComponent(`${baseUrl}?table=${tableNumber}`);
       document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${targetUrl}`;
       const modal = document.getElementById('qrModal');
       modal.classList.remove('hidden');
